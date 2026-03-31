@@ -43,17 +43,17 @@ local THEME = {
 	Background = Color3.fromRGB(8, 8, 8),
 	Section = Color3.fromRGB(12, 12, 12),
 	Card = Color3.fromRGB(14, 14, 14),
-	Accent = Color3.fromRGB(255,255,255),
-	AccentDark = Color3.fromRGB(255,255,255),
-	Text = Color3.fromRGB(255,255,255),
-	DarkText = Color3.fromRGB(255,255,255),
-	Outline = Color3.fromRGB(255,255,255),
+	Accent = Color3.fromRGB(255, 209, 220),
+	AccentDark = Color3.fromRGB(255, 209, 220),
+	Text = Color3.fromRGB(255, 209, 220),
+	DarkText = Color3.fromRGB(255, 209, 220),
+	Outline = Color3.fromRGB(255, 209, 220),
 	SliderTrack = Color3.fromRGB(18, 18, 18),
 	InputBg = Color3.fromRGB(16, 16, 16),
 	ToggleOff = Color3.fromRGB(30, 30, 30),
 	FloatButton = Color3.fromRGB(5, 5, 5),
 	ProgressBg = Color3.fromRGB(8, 8, 8),
-	ProgressFill = Color3.fromRGB(255,255,255),
+	ProgressFill = Color3.fromRGB(255, 209, 220),
 }
 
 local NORMAL_SPEED = 60
@@ -165,7 +165,7 @@ local function createESP(plr)
 	hitbox.Name = "NightESP"
 	hitbox.Adornee = charHrp
 	hitbox.Size = Vector3.new(4, 6, 2)
-	hitbox.Color3 = Color3.fromRGB(255,255,255)
+	hitbox.Color3 = Color3.fromRGB(255, 209, 220)
 	hitbox.Transparency = 0.5
 	hitbox.ZIndex = 10
 	hitbox.AlwaysOnTop = true
@@ -344,7 +344,7 @@ local function updateToggleUI(name, state)
 	if not toggleButtons[name] then return end
 	local btn = toggleButtons[name]
 	btn.state = state
-	btn.track.BackgroundColor3 = state and Color3.fromRGB(255,255,255) or Color3.fromRGB(60, 60, 60)
+	btn.track.BackgroundColor3 = state and Color3.fromRGB(255, 209, 220) or Color3.fromRGB(60, 60, 60)
 	btn.dot.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	btn.dot.Position = state and UDim2.new(1, -btn.dotSz - 3, 0.5, -btn.dotSz/2) or UDim2.new(0, 3, 0.5, -btn.dotSz/2)
 end
@@ -1081,7 +1081,7 @@ local function setupChar(c)
 		speedLbl = Instance.new("TextLabel", bb)
 		speedLbl.Size = UDim2.new(1, 0, 1, 0)
 		speedLbl.BackgroundTransparency = 1
-		speedLbl.TextColor3 = Color3.fromRGB(255,255,255)
+		speedLbl.TextColor3 = Color3.fromRGB(255, 209, 220)
 		speedLbl.Font = Enum.Font.Bangers
 		speedLbl.TextScaled = true
 		speedLbl.TextStrokeTransparency = 0.1
@@ -1337,7 +1337,7 @@ local function createToggle(name, keyHintPC, keyHintController, defaultState, ca
 	local pillW, pillH, dotSz = s(50), s(26), s(20)
 	local Track = Instance.new("Frame", TF)
 	Track.Size = UDim2.new(0, pillW, 0, pillH) Track.Position = UDim2.new(1, -s(62), 0.5, -pillH/2)
-	Track.BackgroundColor3 = defaultState and Color3.fromRGB(255,255,255) or Color3.fromRGB(60, 60, 60) Track.BorderSizePixel = 0
+	Track.BackgroundColor3 = defaultState and Color3.fromRGB(255, 209, 220) or Color3.fromRGB(60, 60, 60) Track.BorderSizePixel = 0
 	Instance.new("UICorner", Track).CornerRadius = UDim.new(1, 0)
 	local Dot = Instance.new("Frame", Track)
 	Dot.Size = UDim2.new(0, dotSz, 0, dotSz)
@@ -1350,7 +1350,7 @@ local function createToggle(name, keyHintPC, keyHintController, defaultState, ca
 	Btn.MouseButton1Click:Connect(function()
 		local ns = not toggleButtons[name].state
 		toggleButtons[name].state = ns
-		Track.BackgroundColor3 = ns and Color3.fromRGB(255,255,255) or Color3.fromRGB(60, 60, 60)
+		Track.BackgroundColor3 = ns and Color3.fromRGB(255, 209, 220) or Color3.fromRGB(60, 60, 60)
 		Dot.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 		Dot.Position = ns and UDim2.new(1, -dotSz-3, 0.5, -dotSz/2) or UDim2.new(0, 3, 0.5, -dotSz/2)
 		callback(ns)
@@ -1460,7 +1460,7 @@ local function createCombatKeybindBadge(parent, actionName)
 	local badge = Instance.new("TextButton", parent)
 	badge.Size = UDim2.new(0, s(44), 0, s(26))
 	badge.Position = UDim2.new(0, s(8), 0.5, -s(13))
-	badge.BackgroundColor3 = Color3.fromRGB(255,255,255)
+	badge.BackgroundColor3 = Color3.fromRGB(255, 209, 220)
 	badge.BorderSizePixel = 0
 	badge.Font = Enum.Font.Bangers
 	badge.TextSize = s(11)
@@ -1478,13 +1478,13 @@ local function createCombatKeybindBadge(parent, actionName)
 			if listeningForKeybind ~= "CombatPC_"..actionName then conn:Disconnect() return end
 			if input.UserInputType == Enum.UserInputType.Keyboard then
 				KEYBINDS[actionName].PC = input.KeyCode
-				badge.BackgroundColor3 = Color3.fromRGB(255,255,255) listeningForKeybind = nil
+				badge.BackgroundColor3 = Color3.fromRGB(255, 209, 220) listeningForKeybind = nil
 				saveConfig() syncKeybindDisplays(actionName) conn:Disconnect()
 			end
 		end)
 		task.delay(8, function()
 			if listeningForKeybind == "CombatPC_"..actionName then
-				badge.BackgroundColor3 = Color3.fromRGB(255,255,255) listeningForKeybind = nil
+				badge.BackgroundColor3 = Color3.fromRGB(255, 209, 220) listeningForKeybind = nil
 				syncKeybindDisplays(actionName)
 			end
 		end)
@@ -1504,7 +1504,7 @@ local function createCombatToggle(name, actionName, defaultState, callback, orde
 	local pillW, pillH, dotSz = s(50), s(26), s(20)
 	local Track = Instance.new("Frame", TF)
 	Track.Size = UDim2.new(0, pillW, 0, pillH) Track.Position = UDim2.new(1, -s(62), 0.5, -pillH/2)
-	Track.BackgroundColor3 = defaultState and Color3.fromRGB(255,255,255) or Color3.fromRGB(60, 60, 60) Track.BorderSizePixel = 0
+	Track.BackgroundColor3 = defaultState and Color3.fromRGB(255, 209, 220) or Color3.fromRGB(60, 60, 60) Track.BorderSizePixel = 0
 	Instance.new("UICorner", Track).CornerRadius = UDim.new(1, 0)
 	local Dot = Instance.new("Frame", Track)
 	Dot.Size = UDim2.new(0, dotSz, 0, dotSz)
@@ -1517,7 +1517,7 @@ local function createCombatToggle(name, actionName, defaultState, callback, orde
 	Btn.MouseButton1Click:Connect(function()
 		local ns = not toggleButtons[name].state
 		toggleButtons[name].state = ns
-		Track.BackgroundColor3 = ns and Color3.fromRGB(255,255,255) or Color3.fromRGB(60, 60, 60)
+		Track.BackgroundColor3 = ns and Color3.fromRGB(255, 209, 220) or Color3.fromRGB(60, 60, 60)
 		Dot.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 		Dot.Position = ns and UDim2.new(1, -dotSz-3, 0.5, -dotSz/2) or UDim2.new(0, 3, 0.5, -dotSz/2)
 		callback(ns)
