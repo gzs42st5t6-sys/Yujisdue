@@ -126,7 +126,6 @@ local DEFAULT_KEYBINDS = {
 	AutoRight   = {PC = Enum.KeyCode.C, Controller = Enum.KeyCode.DPadRight},
 	BatAimbot   = {PC = Enum.KeyCode.E, Controller = Enum.KeyCode.ButtonB},
 	SpeedToggle = {PC = Enum.KeyCode.Q, Controller = Enum.KeyCode.ButtonX},
-	Float       = {PC = Enum.KeyCode.F, Controller = Enum.KeyCode.ButtonA},
 }
 
 local KEYBINDS = {}
